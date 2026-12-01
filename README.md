@@ -57,6 +57,10 @@ TaskbarMeter.exe
 - CPU % is time-based. Task Manager's "utility" figure accounts for turbo clocks, so it can read higher.
 - The first launch can take a few seconds while Windows loads the GPU performance counters.
 
+## Microsoft Store package
+
+See [store/README.md](store/README.md) to build the MSIX package and submit it to the Store.
+
 ## License
 
 [MIT](LICENSE)
