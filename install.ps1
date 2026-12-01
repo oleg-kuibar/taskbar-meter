@@ -4,6 +4,11 @@ $dir = Join-Path $env:LOCALAPPDATA 'TaskbarMeter'
 $exe = Join-Path $dir 'TaskbarMeter.exe'
 
 Get-Process TaskbarMeter -ErrorAction SilentlyContinue | Stop-Process -Force -PassThru | Wait-Process
+foreach ($attempt in 1..20) {
+    Remove-Item $exe -Force -ErrorAction SilentlyContinue
+    if (-not (Test-Path $exe)) { break }
+    Start-Sleep -Milliseconds 250
+}
 New-Item -ItemType Directory -Force $dir | Out-Null
 foreach ($file in 'TaskbarMeter.cs', 'build.cmd') {
     Invoke-WebRequest "$source/$file" -OutFile (Join-Path $dir $file) -UseBasicParsing
