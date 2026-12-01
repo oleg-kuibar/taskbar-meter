@@ -11,6 +11,14 @@ A tiny CPU, GPU and RAM meter that sits on the Windows 11 taskbar.
 - It sits in the free space at the left of the taskbar. If that space is taken, it sits just left of the tray.
 - It hides while a fullscreen app (for example a game) has focus.
 
+Where it sits on the taskbar:
+
+![Taskbar Meter at the left end of a Windows 11 taskbar, with the Start button and app icons further right](docs/taskbar.png)
+
+The bars turn yellow at 60% and red at 85%:
+
+![Taskbar Meter with the CPU at 100% and a red CPU bar](docs/screenshot-load.png)
+
 ## Install
 
 Open PowerShell and run:

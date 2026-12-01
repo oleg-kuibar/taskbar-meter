@@ -57,7 +57,7 @@ If you also installed the script version (`install.ps1`), only one copy runs at 
    - **Age ratings:** fill in the IARC questionnaire. Pick the category for apps that are not games, social or browsers, and answer **No** to every content question (no user interaction, no shared location, no purchases, no unrestricted web access). Expect the lowest rating (3+ / Everyone).
    - **Packages:** upload `TaskbarMeter_<version>_x64.msix`. Device family: Desktop only.
    - **Submission options:** Partner Center asks why the app needs `runFullTrust`. Use the text below. Paste the certification notes below too.
-   - **Store listing (English):** use the draft below. Add at least one screenshot (PNG, at least 1366 x 768; up to 10, 4 or more recommended). Optionally upload `StoreListingLogo-300x300.png` as the 1:1 app tile icon.
+   - **Store listing (English):** use the draft below. Upload the screenshots in `store/screenshots/` (see below; PNG, at least 1366 x 768, up to 10). Optionally upload `StoreListingLogo-300x300.png` as the 1:1 app tile icon.
 6. **Submit.** Certification usually takes a few days. Restricted capabilities such as `runFullTrust` can add review time.
 
 ### runFullTrust justification
@@ -68,13 +68,15 @@ If you also installed the script version (`install.ps1`), only one copy runs at 
 
 > After launch, a small meter (CPU, GPU and RAM bars) appears on the left side of the taskbar, or just left of the system tray if that space is taken. It has no main window and no taskbar button. Drag it with the left mouse button to move it. Right-click it and choose Exit to close it. It starts with Windows after the first launch; turn this off in Settings > Apps > Startup. It is designed for Windows 11 with the taskbar at the bottom and hides while a fullscreen app has focus.
 
-### Screenshots to take
+### Screenshots
 
-Take full-screen screenshots (Win + PrtScn) on a 1920 x 1080 or larger display with a dark taskbar, no personal windows or notifications showing:
+`store/screenshots/` holds three 2560 x 1440 PNGs, captured from a real Windows 11 taskbar at 100% display scale. The area above the taskbar is a plain gradient, and the system tray and one app's notification badge are blurred.
 
-1. The whole desktop with the meter on the taskbar at low load.
-2. The same under load, with the bars turning yellow and red (for example during a game or a build).
-3. The meter moved next to the tray, beside the clock.
+1. `1-taskbar.png`: the meter at the left end of the taskbar at normal load.
+2. `2-under-load.png`: the same with the CPU at 100% and a red CPU bar.
+3. `3-close-up.png`: both states magnified 3x, with the taskbar below.
+
+Microsoft recommends 4 or more screenshots. A fourth could show the meter just left of the tray, where it goes when the left side of the taskbar is taken.
 
 ### Listing draft
 
