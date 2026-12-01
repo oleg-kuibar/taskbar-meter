@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: build.cmd
+        shell: cmd
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $hash = (Get-FileHash TaskbarMeter.exe -Algorithm SHA256).Hash
+          gh release create $env:GITHUB_REF_NAME TaskbarMeter.exe --title $env:GITHUB_REF_NAME --notes "SHA256: ``$hash``"

@@ -4,7 +4,7 @@ A tiny CPU, GPU and RAM meter that sits on the Windows 11 taskbar.
 
 ![Taskbar Meter on a dark taskbar](docs/screenshot.png)
 
-- One C# file. It is compiled on your machine with the .NET Framework compiler that ships with Windows, so there is nothing else to install and no prebuilt binary to trust.
+- One C# file. The install script compiles it on your machine with the .NET Framework compiler that ships with Windows, so there is nothing else to install and no prebuilt binary to trust.
 - About 50 MB of RAM and well under 1% CPU. It updates once a second.
 - Crisp text with per-pixel transparency, at any display scale.
 - GPU load is the busiest engine across all GPUs, which is the figure Task Manager shows.
@@ -20,6 +20,12 @@ irm https://raw.githubusercontent.com/oleg-kuibar/taskbar-meter/main/install.ps1
 ```
 
 This downloads the source to `%LOCALAPPDATA%\TaskbarMeter`, builds it, adds it to your Startup folder and starts it. Run the same line again to update.
+
+## Download
+
+If you prefer a prebuilt binary, download `TaskbarMeter.exe` from the [latest release](https://github.com/oleg-kuibar/taskbar-meter/releases/latest) and run it. The release notes list its SHA256. It does not add itself to your Startup folder.
+
+The exe is not signed, so Windows SmartScreen warns the first time you run it. Choose **More info**, then **Run anyway**.
 
 ## Use
 
