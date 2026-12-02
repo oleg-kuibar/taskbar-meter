@@ -66,7 +66,7 @@ If you also installed the script version (`install.ps1`), only one copy runs at 
 
 ### Notes for certification
 
-> After launch, a small meter (CPU, GPU and RAM bars) appears on the left side of the taskbar, or just left of the system tray if that space is taken. It has no main window and no taskbar button. Drag it with the left mouse button to move it. Right-click it and choose Exit to close it. It starts with Windows after the first launch; turn this off in Settings > Apps > Startup. It is designed for Windows 11 with the taskbar at the bottom and hides while a fullscreen app has focus.
+> After launch, a small meter (CPU, GPU and RAM bars) appears on the left side of the taskbar, or just left of the system tray if that space is taken. It has no main window and no taskbar button. Drag it with the left mouse button to move it. Right-click it and choose Exit to close it. It starts with Windows after the first launch; turn this off in Settings > Apps > Startup. It is designed for Windows 11 with the taskbar at the top or bottom, follows the taskbar when its icons or layout change, and hides while a fullscreen app has focus or an auto-hidden taskbar is hidden.
 
 ### Screenshots
 
@@ -99,7 +99,7 @@ Microsoft recommends 4 or more screenshots. A fourth could show the meter just l
 >
 > Drag the meter to move it. Right-click it and choose Exit to close it.
 >
-> Designed for Windows 11 with the taskbar at the bottom of the main monitor. The colours suit a dark taskbar.
+> Designed for Windows 11 with the taskbar at the top or bottom of the main monitor. The colours suit a dark taskbar.
 
 **Features (one per line):**
 > CPU, GPU and RAM load on the taskbar
@@ -118,7 +118,7 @@ Checked against Microsoft Store Policies 7.20 (September 2026):
 - **Privacy policy (10.5.1):** required for all Desktop Bridge and Win32 products. `PRIVACY.md` covers it.
 - **Changing the Windows experience (10.2.8):** apps must use supported methods and get user consent to change the user's Windows experience. The meter is an ordinary topmost window placed with documented Win32 calls. It does not parent into or inject into Explorer, and it stays clear of taskbar buttons. Nothing in the policy names overlays, but a reviewer could still query it. The certification notes explain what it does and how to exit.
 - **Startup:** the startup task uses `Enabled="true"`. For packaged desktop apps, Windows enables it only after the user opens the app once, and the user can turn it off in Settings. The package does not use `ImmediateRegistration` or a non-configurable startup task.
-- **Clean behaviour (10.4.1, 10.4.2):** vertical and auto-hide taskbars are not supported (see the main README). A reviewer on such a setup may see the meter in an odd place.
+- **Clean behaviour (10.4.1, 10.4.2):** the meter follows top, bottom and auto-hide taskbars, and hides on a taskbar docked to the left or right (see the main README). With no free space wide enough on the taskbar, it covers the leftmost icons, which a reviewer could notice.
 
 Sources:
 
